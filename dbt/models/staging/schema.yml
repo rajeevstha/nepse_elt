@@ -1,0 +1,49 @@
+version: 2
+
+models:
+
+  - name: stg_companies
+    description: Cleaned company master data from the raw layer.
+
+    columns:
+      - name: company_id
+        description: Unique identifier assigned to each company.
+        tests:
+          - not_null
+          - unique
+
+      - name: stock_symbol
+        description: Unique stock symbol used for trading.
+        tests:
+          - not_null
+          - unique
+
+      - name: company_name
+        description: Official company name.
+        tests:
+          - not_null
+
+      - name: sector_id
+        description: Sector identifier.
+
+      - name: sector_name
+        description: Name of the sector.
+
+      - name: _loaded_at
+        description: Timestamp when the record was loaded into the raw layer.
+
+  - name: stg_share_prices
+    description: Cleaned share price data from the raw layer.
+
+    columns:
+      - name: stock_symbol
+        tests:
+          - not_null
+
+      - name: trade_date
+        tests:
+          - not_null
+
+      - name: closing_price
+        tests:
+          - not_null

@@ -1,0 +1,7 @@
+requests
+psycopg2-binary
+pandas
+sqlalchemy
+astronomer-cosmos
+dbt-core
+dbt-postgres

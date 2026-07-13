@@ -1,0 +1,12 @@
+dbt_project:
+  outputs:
+    dev:
+      dbname: nepse_elt
+      host: host.docker.internal
+      pass: root
+      port: 5432
+      schema: public
+      threads: 1
+      type: postgres
+      user: postgres
+  target: dev

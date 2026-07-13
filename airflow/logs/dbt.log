@@ -1,0 +1,90 @@
+[0m08:37:35.054160 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e34e9394440>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e34ec416d50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e34e8487d90>]}
+
+
+============================== 08:37:35.120428 | f87b2640-8a6e-4d88-9d1f-f49ccc0efc74 ==============================
+[0m08:37:35.120428 [info ] [MainThread]: Running with dbt=1.11.12
+[0m08:37:35.121603 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'use_colors': 'True', 'write_json': 'True', 'quiet': 'False', 'log_format': 'default', 'version_check': 'True', 'log_cache_events': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'log_path': 'logs', 'send_anonymous_usage_stats': 'True', 'introspect': 'True', 'fail_fast': 'False', 'empty': 'None', 'debug': 'False', 'no_print': 'None', 'target_path': 'None', 'cache_selected_only': 'False', 'partial_parse': 'True', 'invocation_command': 'dbt init nepse_dbt', 'use_experimental_parser': 'False', 'warn_error': 'None', 'static_parser': 'True', 'profiles_dir': '/home/airflow/.dbt'}
+[0m08:37:35.188756 [info ] [MainThread]: Creating dbt configuration folder at /home/airflow/.dbt
+[0m08:37:35.192425 [debug] [MainThread]: Starter project path: /home/airflow/.local/lib/python3.13/site-packages/dbt/include/starter_project
+[0m08:37:35.204631 [info ] [MainThread]: 
+Your new dbt project "nepse_dbt" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m08:37:35.205537 [info ] [MainThread]: Setting up your profile.
+[0m08:49:49.848971 [info ] [MainThread]: Profile nepse_dbt written to /home/airflow/.dbt/profiles.yml using target's profile_template.yml and your supplied values. Run 'dbt debug' to validate the connection.
+[0m08:49:49.853549 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 734.9265, "process_in_blocks": "0", "process_kernel_time": 0.336316, "process_mem_max_rss": "138780", "process_out_blocks": "1208", "process_user_time": 1.997882}
+[0m08:49:49.855223 [debug] [MainThread]: Command `dbt init` succeeded at 08:49:49.854892 after 734.93 seconds
+[0m08:49:49.856538 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e34e8245ba0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e34e929c3b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e34e8523240>]}
+[0m08:49:49.857640 [debug] [MainThread]: Flushing usage events
+[0m08:49:51.142490 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m08:53:01.244989 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x748faf3a4440>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x748fb2426d50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x748fae497d90>]}
+
+
+============================== 08:53:01.251263 | 8932ed02-bde1-437e-8155-37f64ba41dc2 ==============================
+[0m08:53:01.251263 [info ] [MainThread]: Running with dbt=1.11.12
+[0m08:53:01.252321 [debug] [MainThread]: running dbt with arguments {'use_colors': 'True', 'log_cache_events': 'False', 'printer_width': '80', 'log_format': 'default', 'send_anonymous_usage_stats': 'True', 'log_path': 'logs', 'static_parser': 'True', 'introspect': 'True', 'write_json': 'True', 'use_experimental_parser': 'False', 'partial_parse': 'True', 'quiet': 'False', 'fail_fast': 'False', 'empty': 'None', 'warn_error': 'None', 'version_check': 'True', 'profiles_dir': '/home/airflow/.dbt', 'cache_selected_only': 'False', 'debug': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'invocation_command': 'dbt debug', 'no_print': 'None', 'indirect_selection': 'eager', 'target_path': 'None'}
+[0m08:53:01.271640 [info ] [MainThread]: dbt version: 1.11.12
+[0m08:53:01.273408 [info ] [MainThread]: python version: 3.13.14
+[0m08:53:01.274395 [info ] [MainThread]: python path: /home/airflow/.local/bin/python
+[0m08:53:01.275546 [info ] [MainThread]: os info: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36
+[0m08:53:01.359418 [info ] [MainThread]: Using profiles dir at /home/airflow/.dbt
+[0m08:53:01.360452 [info ] [MainThread]: Using profiles.yml file at /home/airflow/.dbt/profiles.yml
+[0m08:53:01.361481 [info ] [MainThread]: Using dbt_project.yml file at /opt/airflow/dbt_project.yml
+[0m08:53:01.362869 [info ] [MainThread]: adapter type: postgres
+[0m08:53:01.363757 [info ] [MainThread]: adapter version: 1.10.2
+[0m08:53:01.364620 [info ] [MainThread]: Configuration:
+[0m08:53:01.365506 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m08:53:01.366223 [info ] [MainThread]:   dbt_project.yml file [[31mERROR not found[0m]
+[0m08:53:01.366929 [info ] [MainThread]: Required dependencies:
+[0m08:53:01.367914 [debug] [MainThread]: Executing "git --help"
+[0m08:53:01.422116 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--bare]\n           [--git-dir=<path>] [--work-tree=<path>] [--namespace=<name>]\n           [--super-prefix=<path>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m08:53:01.423567 [debug] [MainThread]: STDERR: "b''"
+[0m08:53:01.424582 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m08:53:01.425647 [info ] [MainThread]: Connection:
+[0m08:53:01.426782 [info ] [MainThread]:   host: host.docker.internal
+[0m08:53:01.427866 [info ] [MainThread]:   port: 5432
+[0m08:53:01.428993 [info ] [MainThread]:   user: postgres
+[0m08:53:01.432954 [info ] [MainThread]:   database: nepse_elt
+[0m08:53:01.434502 [info ] [MainThread]:   schema: staging
+[0m08:53:01.435562 [info ] [MainThread]:   connect_timeout: 10
+[0m08:53:01.436428 [info ] [MainThread]:   role: None
+[0m08:53:01.437417 [info ] [MainThread]:   search_path: None
+[0m08:53:01.438538 [info ] [MainThread]:   keepalives_idle: 0
+[0m08:53:01.439460 [info ] [MainThread]:   sslmode: None
+[0m08:53:01.440332 [info ] [MainThread]:   sslcert: None
+[0m08:53:01.441147 [info ] [MainThread]:   sslkey: None
+[0m08:53:01.442031 [info ] [MainThread]:   sslrootcert: None
+[0m08:53:01.442913 [info ] [MainThread]:   application_name: dbt
+[0m08:53:01.443651 [info ] [MainThread]:   retries: 1
+[0m08:53:01.444993 [info ] [MainThread]: Registered adapter: postgres=1.10.2
+[0m08:53:01.598739 [debug] [MainThread]: Acquiring new postgres connection 'debug'
+[0m08:53:01.728959 [debug] [MainThread]: Using postgres connection "debug"
+[0m08:53:01.729948 [debug] [MainThread]: On debug: select 1 as id
+[0m08:53:01.730684 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m08:53:01.845045 [debug] [MainThread]: SQL status: SELECT 1 in 0.114 seconds
+[0m08:53:01.846756 [debug] [MainThread]: On debug: Close
+[0m08:53:01.847562 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m08:53:01.848439 [info ] [MainThread]: [31m1 check failed:[0m
+[0m08:53:01.849173 [info ] [MainThread]: Project loading failed for the following reason:
+ project path </opt/airflow/dbt_project.yml> not found
+
+[0m08:53:01.851191 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": false, "command_wall_clock_time": 0.6918428, "process_in_blocks": "0", "process_kernel_time": 0.402903, "process_mem_max_rss": "131752", "process_out_blocks": "208", "process_user_time": 2.232082}
+[0m08:53:01.852644 [debug] [MainThread]: Command `dbt debug` failed at 08:53:01.852411 after 0.69 seconds
+[0m08:53:01.853830 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m08:53:01.854687 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x748fae423a80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x748fae45fbf0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x748fae553680>]}
+[0m08:53:01.855664 [debug] [MainThread]: Flushing usage events
+[0m08:53:03.246781 [debug] [MainThread]: An error was encountered while trying to flush usage events

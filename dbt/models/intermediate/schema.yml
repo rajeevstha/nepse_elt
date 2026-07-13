@@ -1,0 +1,101 @@
+version: 2
+
+models:
+  - name: int_company_prices
+    description: >
+      Share prices enriched with company master data. This model joins
+      stg_share_prices with stg_companies and serves as the base for
+      downstream marts.
+
+    columns:
+      - name: company_id
+        description: Unique company identifier.
+        tests:
+          - not_null
+
+      - name: stock_symbol
+        description: Stock symbol of the company.
+        tests:
+          - not_null
+
+      - name: company_name
+        description: Company name.
+        tests:
+          - not_null
+
+      - name: trade_date
+        description: Trading date.
+        tests:
+          - not_null
+
+      - name: closing_price
+        description: Closing price of the stock.
+        tests:
+          - not_null
+
+      - name: volume
+        description: Number of shares traded.
+        tests:
+          - not_null
+
+      - name: percent_change
+        description: Percentage price change from previous closing.
+
+      - name: sector_name
+        description: Sector to which the company belongs.
+
+      - name: amount
+        description: Total traded amount.
+
+  - name: int_latest_prices
+    description: >
+      Latest available trading record for each stock symbol.
+
+    columns:
+      - name: stock_symbol
+        description: Stock symbol.
+        tests:
+          - not_null
+          - unique
+
+      - name: trade_date
+        description: Latest trading date.
+        tests:
+          - not_null
+
+      - name: company_name
+        description: Company name.
+
+      - name: closing_price
+        description: Latest closing price.
+        tests:
+          - not_null
+
+      - name: volume
+        description: Trading volume.
+
+      - name: percent_change
+        description: Daily percentage change.
+
+      - name: sector_name
+        description: Company sector.
+
+  - name: int_daily_market
+    description: >
+      Daily market aggregates calculated from all share price records.
+
+    columns:
+      - name: trade_date
+        description: Trading date.
+        tests:
+          - not_null
+          - unique
+
+      - name: total_turnover
+        description: Sum of traded amount.
+
+      - name: total_volume
+        description: Total shares traded.
+
+      - name: total_transactions
+        description: Total number of transactions.

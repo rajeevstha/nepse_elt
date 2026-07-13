@@ -1,0 +1,25 @@
+services:
+  superset:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: custom-superset:latest
+
+    container_name: superset
+
+    ports:
+      - "8088:8088"
+
+    environment:
+      SUPERSET_SECRET_KEY: "your-super-secret-key-change-this"
+
+    command: >
+      /bin/sh -c "
+      superset db upgrade &&
+      superset fab create-admin --username admin --firstname Admin --lastname User --email admin@example.com --password admin || true &&
+      superset init &&
+      superset run --host 0.0.0.0 --port 8088
+      "
+
+    restart: unless-stopped
