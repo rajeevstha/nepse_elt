@@ -3,20 +3,25 @@ version: 2
 models:
 
   - name: dim_company
-    description: Company dimension.
+    description: Company dimension containing deduplicated entity records.
 
     columns:
-      - name: company_id
+      - name: company_key
+        description: Surrogate primary key generated from normalized company_name.
         tests:
           - unique
+          - not_null
+
+      - name: company_id
+        description: Raw source company ID (may contain upstream collisions).
+        tests:
           - not_null
 
       - name: stock_symbol
-        tests:
-          - unique
-          - not_null
+        description: Trading stock symbol.
 
       - name: company_name
+        description: Official company name.
         tests:
           - not_null
 

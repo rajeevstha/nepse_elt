@@ -1,14 +1,14 @@
 {{ config(
     materialized='view',
-    schema='staging',
+    schema='staging'
 ) }}
 
 SELECT
     company_id,
-    company_name,
-    stock_symbol,
+    TRIM(company_name) AS company_name,
+    UPPER(TRIM(stock_symbol)) AS stock_symbol,
     sector_id,
-    sector_name,
+    TRIM(sector_name) AS sector_name,
     _loaded_at
 
 FROM raw.companies

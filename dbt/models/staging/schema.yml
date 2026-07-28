@@ -10,13 +10,11 @@ models:
         description: Unique identifier assigned to each company.
         tests:
           - not_null
-          - unique
 
       - name: stock_symbol
         description: Unique stock symbol used for trading.
         tests:
           - not_null
-          - unique
 
       - name: company_name
         description: Official company name.

@@ -3,7 +3,7 @@ from __future__ import annotations
 import requests
 from airflow.decorators import dag, task
 from airflow.providers.postgres.hooks.postgres import PostgresHook
-from pendulum import datetime
+from pendulum import datetime, now
 from airflow.providers.standard.operators.trigger_dagrun import TriggerDagRunOperator
 
 
@@ -27,7 +27,7 @@ SHARE_SUMMARY_TABLE = "share_summary"
 
 @dag(
     dag_id="companies_ingestion",
-    schedule="49 21 * * *",
+    schedule="50 11 * * *",
     start_date=datetime(2025, 7, 11, tz="Asia/Kathmandu"),
     catchup=False,
     tags=["ingestion", "nepalipaisa"],
