@@ -99,3 +99,19 @@ models:
 
       - name: total_transactions
         description: Total number of transactions.
+
+  - name: int_companies_deduplicated
+    description: >
+      Deduplicated company records partitioned by stock_symbol.
+
+    columns:
+      - name: stock_symbol
+        description: Unique trading stock symbol.
+        tests:
+          - not_null
+          - unique
+
+      - name: company_id
+        description: Natural company identifier.
+        tests:
+          - not_null

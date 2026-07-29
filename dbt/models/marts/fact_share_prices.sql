@@ -3,6 +3,7 @@
 ) }}
 
 SELECT
+    company_sk,
     company_id,
     stock_symbol,
     company_name,

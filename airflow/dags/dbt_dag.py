@@ -3,7 +3,7 @@ from pendulum import datetime
 from airflow.decorators import dag
 
 from cosmos import DbtTaskGroup
-from cosmos.config import ProjectConfig, ProfileConfig
+from cosmos.config import ProjectConfig, ProfileConfig, RenderConfig
 from cosmos.profiles import PostgresUserPasswordProfileMapping
 
 
@@ -33,7 +33,12 @@ def dbt_pipeline():
                 },
             ),
         ),
+
+        render_config=RenderConfig(
+            select=["path:snapshots", "path:models"],
+        ),
     )
+
 
 
 dag = dbt_pipeline()

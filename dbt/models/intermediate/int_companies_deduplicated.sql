@@ -33,7 +33,6 @@ normalized AS (
 hashed AS (
     SELECT
         *,
-        -- Replacing dbt_utils with standard SQL MD5
         MD5(normalized_company_name) AS company_key
     FROM normalized
 ),
@@ -41,7 +40,7 @@ hashed AS (
 deduplicated AS (
     SELECT
         company_key,
-        company_id AS source_company_id,
+        company_id,
         company_name,
         stock_symbol,
         sector_id,
@@ -49,18 +48,17 @@ deduplicated AS (
         _loaded_at,
 
         ROW_NUMBER() OVER (
-            PARTITION BY company_key
+            PARTITION BY stock_symbol
             ORDER BY
                 CASE WHEN sector_name IS NOT NULL THEN 1 ELSE 2 END,
-                _loaded_at DESC NULLS LAST,
-                company_id DESC
+                _loaded_at DESC NULLS LAST
         ) AS row_num
     FROM hashed
 )
 
 SELECT
     company_key,
-    source_company_id,
+    company_id,
     company_name,
     stock_symbol,
     sector_id,

@@ -5,9 +5,10 @@
 SELECT
     sp.trade_date,
 
+    sc.company_sk,
     sc.company_id,
-    sc.stock_symbol,
-    sc.company_name,
+    sp.stock_symbol,
+    COALESCE(sc.company_name, sp.company_name) AS company_name,
     sc.sector_id,
     sc.sector_name,
 
@@ -32,5 +33,7 @@ SELECT
     sp._loaded_at
 
 FROM {{ ref('stg_share_prices') }} sp
-INNER JOIN {{ ref('stg_companies') }} sc
+LEFT JOIN {{ ref('dim_company') }} sc
     ON sp.stock_symbol = sc.stock_symbol
+   AND sp.trade_date >= sc.valid_from::date
+   AND sp.trade_date < sc.valid_to::date
