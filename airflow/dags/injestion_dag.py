@@ -4,7 +4,6 @@ import requests
 from airflow.decorators import dag, task
 from airflow.providers.postgres.hooks.postgres import PostgresHook
 from pendulum import datetime, now
-from airflow.providers.standard.operators.trigger_dagrun import TriggerDagRunOperator
 
 
 COMPANIES_URL = "https://nepalipaisa.com/api/GetCompanies"
@@ -27,7 +26,7 @@ SHARE_SUMMARY_TABLE = "share_summary"
 
 @dag(
     dag_id="companies_ingestion",
-    schedule="50 11 * * *",
+    schedule=None,
     start_date=datetime(2025, 7, 11, tz="Asia/Kathmandu"),
     catchup=False,
     tags=["ingestion", "nepalipaisa"],
@@ -259,14 +258,7 @@ def companies_ingestion():
 
     share_data = fetch_share_prices()
     load_share_prices(share_data)
-    summary_task = load_share_summary(share_data)
-
-    trigger_dbt = TriggerDagRunOperator(
-        task_id="trigger_dbt_pipeline",
-        trigger_dag_id="dbt_pipeline",
-    )
-
-    summary_task >> trigger_dbt
+    load_share_summary(share_data)
 
 
 dag = companies_ingestion()
